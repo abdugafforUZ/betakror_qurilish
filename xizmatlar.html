@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Xizmatlar - Betakror Qurilish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f7f6; padding-top: 100px; scroll-behavior: smooth; }
+
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 10%; background: #333; color: white; position: fixed; width: 100%; z-index: 100; top: 0; }
+        .logo h1 { font-size: 24px; } .logo span { color: #f39c12; }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .nav-links a:hover { color: #f39c12; }
+
+        .services-intro { text-align: center; padding: 60px 10% 20px; }
+        .services-intro h2 { font-size: 32px; color: #2c3e50; }
+        .services-intro span { color: #f39c12; }
+
+        .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 20px 10%; }
+        .category-card { background: #fff; padding: 40px; border-radius: 20px; text-align: center; transition: 0.3s; border: 1px solid #eee; cursor: pointer; }
+        .category-card:hover { transform: translateY(-10px); border-color: #f39c12; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .category-card i { font-size: 45px; color: #f39c12; margin-bottom: 20px; }
+
+        .order-btn { display: inline-block; padding: 12px 30px; background: #2c3e50; color: white; border-radius: 50px; font-weight: bold; border: none; transition: 0.3s; cursor: pointer; }
+        .category-card:hover .order-btn { background: #f39c12; }
+
+        .contact-section { display: none; padding: 60px 10%; background: #fff; border-radius: 40px 40px 0 0; box-shadow: 0 -15px 40px rgba(0,0,0,0.05); margin-top: 50px; }
+        .contact-container { max-width: 600px; margin: 0 auto; }
+
+        form { display: flex; flex-direction: column; gap: 15px; }
+        form label { font-weight: 600; color: #555; font-size: 14px; margin-bottom: -10px; }
+        form input, form textarea, form select { padding: 15px; border: 2px solid #f0f0f0; border-radius: 12px; outline: none; font-size: 16px; background: #fafafa; }
+        form input:focus, form select:focus { border-color: #f39c12; background: #fff; }
+
+        .submit-btn { padding: 18px; background: #f39c12; color: white; border: none; border-radius: 12px; font-weight: bold; font-size: 18px; cursor: pointer; transition: 0.3s; }
+        .submit-btn:hover { background: #e67e22; }
+        .submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+        footer { background: #333; color: white; text-align: center; padding: 20px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><h1>Betakror <span>Qurilish</span></h1></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Asosiy</a></li>
+            <li><a href="xizmatlar.html" style="color:#f39c12;">Xizmatlar</a></li>
+            <li><a href="loyihalar.html">Loyihalar</a></li>
+            <li><a href="boglanish.html">Bog'lanish</a></li>
+        </ul>
+    </header>
+
+    <div class="services-intro">
+        <h2>Bizdan sizga <span>qanday xizmat</span> kerak?</h2>
+    </div>
+
+    <div class="category-grid">
+        <div class="category-card" onclick="openForm('qurilish', 'Yirik Qurilish')">
+            <i class="fas fa-building"></i>
+            <h3>Yirik Qurilish</h3>
+            <p>Sanoat, Ofis va Turar-joylar</p>
+            <br><button class="order-btn">Tanlash</button>
+        </div>
+
+        <div class="category-card" onclick="openForm('tamirlash', 'Ta\'mirlash & Dizayn')">
+            <i class="fas fa-paint-roller"></i>
+            <h3>Ta'mirlash</h3>
+            <p>Interyer va Eksteryer ishlari</p>
+            <br><button class="order-btn">Tanlash</button>
+        </div>
+
+        <div class="category-card" onclick="openForm('maxsus', 'Loyiha & Nazorat')">
+            <i class="fas fa-pencil-ruler"></i>
+            <h3>Loyiha & Nazorat</h3>
+            <p>Arxitektura va Texnik nazorat</p>
+            <br><button class="order-btn">Tanlash</button>
+        </div>
+    </div>
+
+    <section id="contactSection" class="contact-section">
+        <div class="contact-container">
+            <h3 style="text-align: center; margin-bottom: 25px;"><span id="displaySoha" style="color:#f39c12;">...</span> bo'yicha mutaxassisga murojaat</h3>
+            <form id="proyectBotForm">
+                <input type="hidden" id="sohaKey">
+
+                <label>Ismingiz:</label>
+                <input type="text" id="clientName" placeholder="Masalan: Azizbek" required>
+
+                <label>Telefon raqamingiz:</label>
+                <input type="tel" id="clientPhone" placeholder="+998 90 123 45 67" required>
+
+                <label>Aniq xizmatni tanlang:</label>
+                <select id="specificService" required></select>
+
+                <label>Batafsil ma'lumot:</label>
+                <textarea id="clientMsg" rows="3" placeholder="Loyiha haqida qisqacha ma'lumot qoldiring..."></textarea>
+
+                <button type="submit" id="submitBtn" class="submit-btn">Mutaxassisga yuborish</button>
+            </form>
+        </div>
+    </section>
+
+
+    <footer><p>&copy; 2026 Betakror Qurilish. Barcha huquqlar himoyalangan.</p></footer>
+
+    <script>
+    // 1. Bot tokeningiz
+    const BOT_TOKEN = '8753663574:AAHgRRdrGQOVRrftuqpigmL7IL4BnRxtGxM';
+
+    // 2. Rasmdan olingan aniq guruh ID-si
+    const MY_GROUP_ID = '-1003908543363';
+
+    const subServices = {
+        'qurilish': ['Ko\'p qavatli bino', 'Sanoat obyekti', 'Shinam Kottej', 'Ofis/Biznes Markaz'],
+        'tamirlash': ['Kalit topshirguncha ta\'mirlash', 'Interyer dizayn', 'Fasad ishlari', 'Santexnika/Elektrika'],
+        'maxsus': ['Arxitektura loyihasi', 'Texnik nazorat', 'Landshaft dizayni', 'Smeta hisoblash']
+    };
+
+    function openForm(key, title) {
+        document.getElementById('contactSection').style.display = 'block';
+        document.getElementById('displaySoha').innerText = title;
+        document.getElementById('sohaKey').value = key;
+
+        const select = document.getElementById('specificService');
+        select.innerHTML = '';
+        subServices[key].forEach(s => {
+            let opt = document.createElement('option');
+            opt.value = s;
+            opt.innerHTML = s;
+            select.appendChild(opt);
+        });
+
+        document.getElementById('contactSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('proyectBotForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+
+        btn.innerText = "Yuborilmoqda... ⏳";
+        btn.disabled = true;
+
+        const name = document.getElementById('clientName').value;
+        const phone = document.getElementById('clientPhone').value;
+        const service = document.getElementById('specificService').value;
+        const msg = document.getElementById('clientMsg').value;
+
+        // Xabar matni
+        const text = `🏗 <b>YANGI BUYURTMA (BETAKROR)</b>\n\n` +
+                     `👤 <b>Mijoz:</b> ${name}\n` +
+                     `📞 <b>Tel:</b> ${phone}\n` +
+                     `🛠 <b>Xizmat:</b> ${service}\n` +
+                     `📝 <b>Izoh:</b> ${msg}`;
+
+        try {
+            const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: MY_GROUP_ID,
+                    text: text,
+                    parse_mode: 'HTML'
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert("✅ Xabar guruhga muvaffaqiyatli yuborildi!");
+                location.reload();
+            } else {
+                alert("❌ Telegram xatosi: " + result.description);
+                console.error(result);
+            }
+        } catch (err) {
+            alert("🌐 Internet ulanishida xatolik!");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Mutaxassisga yuborish";
+        }
+    };
+</script>
+</body>
+</html>

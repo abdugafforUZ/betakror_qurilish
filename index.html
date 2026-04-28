@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asosiy - Betakror Qurilish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="description" content="Betakror Qurilish - O'zbekistondagi eng sifatli va zamonaviy qurilish xizmatlari. Biz orzuingizdagi uyni quramiz.">
+<meta name="keywords" content="qurilish, uy qurish, remont, dizayn, Betakror Qurilish, arxitektura">
+<meta name="author" content="Betakror">
+
+<meta property="og:title" content="Betakror Qurilish - Sifat va Ishonch">
+<meta property="og:description" content="Zamonaviy uylar va sifatli qurilish xizmatlari.">
+<meta property="og:image" content="images/rasm.jpg">
+<meta property="og:url" content="https://betakror-qurilish.uz"><meta name="description" content="Betakror Qurilish - O'zbekistonda uylar va binolarni noldan qurish, ta'mirlash va loyihalash xizmatlari. Sifat va ishonch kafolati!">
+<meta name="keywords" content="Betakror Qurilish, uy qurish, bino loyihalash, Toshkent qurilish firmalari, zamonaviy uylar, qurilish xizmatlari">
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Betakror Qurilish - Orzuingizdagi uyni quramiz">
+<meta property="og:description" content="Sifatli materiallar va professional ustalar xizmati. Biz bilan mustahkam kelajak quring.">
+<meta property="og:image" content="images/rasm.jpg">
+<meta property="og:type" content="website">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <style>
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        /* =========================================
+           MURAKKAB "AWWARDS" DARAJASIDAGI PRELOADER
+        ========================================= */
+        #pro-preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 999999; display: flex; justify-content: center; align-items: center; pointer-events: none; }
+
+        /* 4 ta har xil tezlikda harakatlanuvchi ustunlar */
+        .loader-col { position: absolute; top: 0; width: 25vw; height: 100vh; background-color: #0d1117; z-index: 1; transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1); border-right: 1px solid rgba(255,255,255,0.05); }
+        .col-1 { left: 0; transition-delay: 0.1s; }
+        .col-2 { left: 25vw; transition-delay: 0.3s; }
+        .col-3 { left: 50vw; transition-delay: 0.15s; }
+        .col-4 { left: 75vw; transition-delay: 0.4s; border-right: none; }
+
+        /* Markazdagi chizma animatsiyasi */
+        .loader-content { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; align-items: center; transition: opacity 0.5s ease; }
+
+        /* SVG Uy chizilishi */
+        .svg-house { width: 120px; height: 120px; margin-bottom: 20px; }
+        .svg-house path, .svg-house polyline {
+            fill: rgba(243, 156, 18, 0);
+            stroke: #f39c12;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            animation: drawHouse 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes drawHouse {
+            60% { stroke-dashoffset: 0; fill: rgba(243, 156, 18, 0); }
+            100% { stroke-dashoffset: 0; fill: rgba(243, 156, 18, 0.2); filter: drop-shadow(0 0 10px rgba(243,156,18,0.5)); }
+        }
+
+        /* Yozuvning sekin chiqishi */
+        .loader-content h1 { color: white; letter-spacing: 8px; text-transform: uppercase; font-size: 28px; opacity: 0; transform: translateY(20px); animation: textFadeUp 1s ease forwards 1.2s; }
+        .loader-content h1 span { color: #f39c12; }
+
+        @keyframes textFadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sayt ochilgandagi harakatlar */
+        .loaded .loader-col { transform: translateY(-100%); }
+        .loaded .loader-content { opacity: 0; transform: scale(0.9); transition: all 0.5s ease; }
+        /* ========================================= */
+
+        /* Menyu */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 10%; background-color: rgba(51, 51, 51, 0.95); color: white; position: fixed; width: 100%; z-index: 100; top: 0; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .logo h1 { font-size: 24px; } .logo span { color: #f39c12; }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { padding: 0 15px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .nav-links a:hover { color: #f39c12; }
+        .menu-toggle { display: none; font-size: 24px; cursor: pointer; }
+
+        /* ASOSIY EKRAN */
+        .hero {
+    position: relative;
+    height: 100vh;
+    /* Faqat hero1 uchun rasm */
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+                url('images/rasm.jpg') center/cover no-repeat fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+        .hero h2 { font-size: 54px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
+        .hero h2 span { color: #f39c12; }
+        .hero p { font-size: 20px; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.6; color: #ddd; }
+        .btn { padding: 15px 35px; background-color: #f39c12; color: white; text-decoration: none; font-weight: bold; font-size: 18px; border-radius: 30px; transition: 0.3s; box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4); display: inline-block; }
+        .btn:hover { background-color: #d68910; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(243, 156, 18, 0.6); }
+
+        /* TO'LQINLI GRAFIKA */
+        .custom-shape-divider-bottom { position: absolute; bottom: -1px; left: 0; width: 100%; overflow: hidden; line-height: 0; transform: rotate(180deg); }
+        .custom-shape-divider-bottom svg { display: block; width: calc(100% + 1.3px); height: 70px; }
+        .custom-shape-divider-bottom .shape-fill { fill: #f9f9f9; }
+
+        /* AFZALLIKLAR */
+        /* AFZALLIKLAR */
+.features {
+    padding: 100px 10%;
+    background: linear-gradient(rgba(13, 17, 23, 0.8), rgba(13, 17, 23, 0.9)),
+                url('images/rasm2.jpg') center/cover no-repeat fixed;
+    text-align: center;
+}
+.section-title { margin-bottom: 60px; }
+
+.features h2 {
+    font-size: 42px;
+    color: #2c3e50; /* To'q ko'k-qora, juda professional rang */
+    font-weight: 800;
+    text-transform: uppercase; /* Harflarni katta qiladi */
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.features h2 span { color: #f39c12; }
+
+/* Sarlavha tagidagi chiroyli sariq chiziq */
+.features h2::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 4px;
+    background: #f39c12;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.features .section-title p {
+    font-size: 18px;
+    color: #7f8c8d;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Karta ichidagi yozuvlar */
+.feature-box h3 {
+    font-size: 24px;
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.feature-box p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.8; /* Qatorlar orasini ochib, o'qishni osonlashtiradi */
+    font-weight: 400;
+}
+
+    </style>
+</head>
+<body>
+<body>
+<div id="authModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 10000; backdrop-filter: blur(8px);">
+    <div style="background: #1a1a2e; padding: 40px; border-radius: 20px; width: 350px; text-align: center; border: 1px solid #333; position: relative;">
+        <i class="fas fa-times" id="closeAuthBtn" style="position: absolute; top: 15px; right: 15px; color: #888; cursor: pointer;"></i>
+        <h3 id="authTitle" style="color: #fff; margin-bottom: 20px;">Tizimga Kirish</h3>
+
+        <input type="text" id="usernameField" placeholder="Login..." style="width: 100%; padding: 12px; margin-bottom: 15px; background: #0f3460; border: 1px solid #16213e; color: white; border-radius: 8px; outline: none;">
+        <input type="password" id="passwordField" placeholder="Parol..." style="width: 100%; padding: 12px; margin-bottom: 15px; background: #0f3460; border: 1px solid #16213e; color: white; border-radius: 8px; outline: none;">
+
+        <button id="authActionBtn" style="width: 100%; padding: 12px; background: #f39c12; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Kirish</button>
+
+        <a href="#" id="switchModeLink" style="color: #f39c12; display: block; margin-top: 15px; font-size: 14px; text-decoration: none;">Hisobingiz yo'qmi? Ro'yxatdan o'ting</a>
+    </div>
+</div></body>
+
+    <div id="pro-preloader">
+        <div class="loader-col col-1"></div>
+        <div class="loader-col col-2"></div>
+        <div class="loader-col col-3"></div>
+        <div class="loader-col col-4"></div>
+
+        <div class="loader-content">
+            <svg class="svg-house" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+            </svg>
+            <h1>Betakror <span>Qurilish</span></h1>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo"><h1>Betakror <span>Qurilish</span></h1></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" style="color: #f39c12;">Asosiy</a></li>
+                <li><a href="xizmatlar.html">Xizmatlar</a></li>
+                <li><a href="loyihalar.html">Loyihalar</a></li>
+                <li><a href="boglanish.html">Bog'lanish</a></li>
+                <li style="margin-left: 20px; display: flex; align-items: center; gap: 10px;">
+   
+</li>
+
+  <li style="display: flex; align-items: center;">
+    <a href="#" id="openAuthBtn" style="background: rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); text-decoration: none; display: flex; align-items: center; gap: 8px; color: white;">
+        <i class="fas fa-user-circle"></i> <span id="authText">Kirish</span>
+    </a>
+
+    <a href="#" id="logoutBtn" onclick="logoutProcess()" style="display: none; margin-left: 12px; color: #ff4d4d; font-weight: bold; text-decoration: none; font-size: 14px; transition: 0.3s;">
+        <i class="fas fa-sign-out-alt"></i> Chiqish
+    </a>
+</li>            </ul>
+            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Orzuingizdagi <span>Uyni</span> Quramiz</h2>
+            <p>Sifatli, ishonchli va zamonaviy qurilish xizmatlari. Biz bilan har bir g'isht o'z o'rnini mustahkam topadi. Betakror dizayn va yillar sinovidan o'tadigan sifat kafolati.</p>
+            <a href="loyihalar.html" class="btn">Loyihalarimiz bilan tanishish</a>
+        </div>
+
+        <div class="custom-shape-divider-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section class="features">
+    <div class="section-title">
+        <h2>Nega aynan <span>bizni</span> tanlashadi?</h2>
+        <p>Loyihalaringizni professionallarga ishoning</p>
+    </div>
+
+    <div class="features-container">
+        <div class="feature-box">
+            <i class="fas fa-gem"></i>
+            <h3>Yuqori Sifat</h3>
+            <p>Qurilishda faqat eng sifatli va sertifikatlangan materiallardan foydalanamiz. Uyingiz asrlarga tatiydi.</p>
+        </div>
+        </div>
+        </section>
+
+
+    <script>
+/// 1. KONFIGURATSIYA
+const SHEET_API = "https://sheetdb.io/api/v1/wed8i3zd8a8q5";
+const authModal = document.getElementById('authModal');
+const openAuthBtn = document.getElementById('openAuthBtn');
+const closeAuthBtn = document.getElementById('closeAuthBtn');
+const authActionBtn = document.getElementById('authActionBtn');
+const switchLink = document.getElementById('switchModeLink');
+const logoutBtn = document.getElementById('logoutBtn');
+let isLoginMode = true;
+
+// 2. SAHIFA YUKLANGANDA STATUSNI TEKSHIRISH
+window.addEventListener('load', () => {
+    // Preloader
+    setTimeout(() => {
+        const preloader = document.getElementById('pro-preloader');
+        if(preloader) preloader.classList.add('loaded');
+    }, 2300);
+
+    const session = JSON.parse(localStorage.getItem('sessionUser'));
+    const authText = document.getElementById('authText');
+
+    if (session && authText) {
+        authText.innerText = session.username;
+        if(logoutBtn) logoutBtn.style.display = 'inline-block'; // Chiqish tugmasini ko'rsatish
+
+        if (session.role === 'admin') {
+            openAuthBtn.style.borderColor = "#f39c12";
+            openAuthBtn.style.color = "#f39c12";
+            authText.innerHTML = session.username + " <i class='fas fa-crown'></i>";
+        } else {
+            openAuthBtn.style.borderColor = "#2ecc71";
+            openAuthBtn.style.color = "#2ecc71";
+        }
+    }
+});
+
+// 3. OYNANI BOSHQARISH
+if (openAuthBtn) {
+    openAuthBtn.onclick = (e) => {
+        e.preventDefault();
+        // Faqat kirmagan bo'lsa modalni ochadi
+        if (!localStorage.getItem('sessionUser')) {
+            authModal.style.display = 'flex';
+        }
+    };
+}
+
+if (closeAuthBtn) closeAuthBtn.onclick = () => authModal.style.display = 'none';
+
+if (switchLink) {
+    switchLink.onclick = (e) => {
+        e.preventDefault();
+        isLoginMode = !isLoginMode;
+        document.getElementById('authTitle').innerText = isLoginMode ? "Tizimga Kirish" : "Ro'yxatdan O'tish";
+        authActionBtn.innerText = isLoginMode ? "Kirish" : "Ro'yxatdan o'tish";
+        switchLink.innerText = isLoginMode ? "Hisobingiz yo'qmi? Ro'yxatdan o'ting" : "Hisobingiz bormi? Kirish";
+    };
+}
+
+// 4. CHIQISH FUNKSIYASI (logoutBtn uchun)
+function logoutProcess() {
+    if(confirm("Tizimdan chiqmoqchimisiz?")) {
+        localStorage.clear();
+        location.reload();
+    }
+}
+
+// 5. ASOSIY LOGIKA (KIRISH VA REGISTRATSIYA)
+if (authActionBtn) {
+    authActionBtn.onclick = async () => {
+        const user = document.getElementById('usernameField').value.trim();
+        const pass = document.getElementById('passwordField').value.trim();
+
+        if (!user || !pass) return alert("Iltimos, barcha maydonlarni to'ldiring!");
+
+        authActionBtn.innerText = "Kuting...";
+        authActionBtn.disabled = true;
+
+        const hashedPass = CryptoJS.SHA256(pass).toString();
+
+        try {
+            if (isLoginMode) {
+                // --- KIRISH ---
+                if (pass === "betakror2026") {
+                    loginSuccess({ username: user, role: "admin" });
+                    return;
+                }
+
+                const response = await fetch(SHEET_API);
+                const users = await response.json();
+
+                const found = users.find(u =>
+                    String(u.username).toLowerCase() === user.toLowerCase() &&
+                    String(u.password) === hashedPass
+                );
+
+                if (found) {
+                    loginSuccess(found);
+                } else {
+                    alert("Login yoki parol xato!");
+                }
+            } else {
+                // --- REGISTRATSIYA ---
+                const response = await fetch(SHEET_API, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        data: [{ username: user, password: hashedPass, role: "user" }]
+                    })
+                });
+
+                if (response.ok) {
+                    alert("Ro'yxatdan o'tdingiz! Endi kiring.");
+                    location.reload();
+                }
+            }
+        } catch (error) {
+            alert("Aloqa uzildi!");
+        } finally {
+            authActionBtn.innerText = isLoginMode ? "Kirish" : "Ro'yxatdan o'tish";
+            authActionBtn.disabled = false;
+        }
+    };
+}
+
+function loginSuccess(data) {
+    const userObj = {
+        username: data.username,
+        role: data.role || 'user'
+    };
+    localStorage.setItem('sessionUser', JSON.stringify(userObj));
+    alert(`Xush kelibsiz, ${userObj.username}!`);
+    location.reload();
+}
+</script>
+
+</body>
+</html>

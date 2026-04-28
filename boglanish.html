@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Bog'lanish - Betakror Qurilish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+
+        /* HEADER DIZAYNI */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 10%; background: #333; color: white; position: fixed; width: 100%; z-index: 100; top: 0; }
+        .logo h1 { font-size: 24px; } .logo span { color: #f39c12; }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .nav-links a:hover { color: #f39c12; }
+
+        /* =======================================
+           ORQA FON VIDEO VA ASOSIY QUTI
+        ======================================= */
+        .content {
+            position: relative; /* Video shu quti ichida turishi uchun */
+            padding: 120px 10% 80px;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden; /* Video chetga chiqib ketmasligi uchun */
+        }
+
+        .content h2 {
+            font-size: 36px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2; /* Yozuv videodan ustun turishi uchun */
+        }
+
+        /* Video dizayni */
+        .background-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ekran qanday bo'lsa ham videoni to'la yoyadi */
+            z-index: 0;
+        }
+
+        /* Qoramtir parda (Overlay) */
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 17, 23, 0.7); /* 70% qoramtir */
+            z-index: 1;
+        }
+
+        /* =======================================
+           YONMA-YON QILISH VA PREMIUM DIZAYN
+        ======================================= */
+        .contact-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 40px auto 0;
+            text-align: left;
+            position: relative;
+            z-index: 2; /* Qutilar videodan ustun turishi uchun */
+        }
+
+        /* Chap oyna (Ma'lumotlar) */
+        .extra-contact-info {
+            flex: 1;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid #f0f4f8;
+            transition: all 0.3s ease;
+        }
+        .extra-contact-info:hover { box-shadow: 0 15px 40px rgba(0,0,0,0.3); transform: translateY(-5px); }
+        .extra-contact-info h3 { margin-bottom: 25px; color: #2d3748; font-size: 24px; border-bottom: 3px solid #f39c12; padding-bottom: 10px; display: inline-block; }
+        .extra-contact-info p { display: flex; align-items: center; font-size: 17px; margin-bottom: 20px; color: #4a5568; font-weight: 500; }
+
+        /* Dumaloq ikonkalar */
+        .extra-contact-info p i {
+            background: rgba(243, 156, 18, 0.1); color: #f39c12; width: 45px; height: 45px;
+            display: flex; justify-content: center; align-items: center; border-radius: 50%;
+            margin-right: 15px; font-size: 18px; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .extra-contact-info p:hover i { background: #f39c12; color: #fff; transform: scale(1.15) rotate(10deg); }
+        .extra-contact-info a { color: #2d3748; text-decoration: none; transition: 0.3s; }
+        .extra-contact-info a:hover { color: #f39c12; }
+
+        /* Ijtimoiy tarmoqlar */
+        .social-links { display: flex; gap: 20px; margin-top: 30px; padding-top: 25px; border-top: 1px solid #edf2f7; }
+        .social-links a {
+            width: 50px; height: 50px; display: flex; justify-content: center; align-items: center;
+            background: #f7fafc; border-radius: 50%; font-size: 22px; color: #4a5568; transition: all 0.3s ease; text-decoration: none;
+        }
+        .social-links a:hover { color: #fff; background: #f39c12; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(243, 156, 18, 0.3); }
+
+        /* O'ng oyna (Forma) */
+        form {
+            flex: 1.2; display: flex; flex-direction: column; gap: 20px;
+            background: #ffffff; padding: 40px; border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid #f0f4f8;
+        }
+        form h3 { margin-bottom: 10px; color: #2d3748; font-size: 24px; }
+        form input, form textarea {
+            padding: 18px 20px; border: 2px solid #edf2f7; border-radius: 10px;
+            font-size: 16px; outline: none; width: 100%; background: #f8fafc; color: #2d3748; transition: all 0.3s ease;
+        }
+        form input:focus, form textarea:focus { border-color: #f39c12; background: #fff; box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.15); }
+
+        .btn {
+            padding: 18px; background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;
+            font-size: 18px; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3); margin-top: 10px;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(243, 156, 18, 0.4); }
+
+        /* TELEFONLAR UCHUN */
+        @media (max-width: 768px) {
+            .contact-wrapper { flex-direction: column; }
+            .extra-contact-info, form { width: 100%; }
+        }
+
+        footer { background: #333; color: white; text-align: center; padding: 20px; position: relative; z-index: 2;}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><h1>Betakror <span>Qurilish</span></h1></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Asosiy</a></li>
+            <li><a href="xizmatlar.html">Xizmatlar</a></li>
+            <li><a href="loyihalar.html">Loyihalar</a></li>
+            <li><a href="boglanish.html" style="color:#f39c12;">Bog'lanish</a></li>
+        </ul>
+    </header>
+
+    <div class="content">
+       <video autoplay loop muted playsinline class="background-video">
+    <source src="videos/bg-vidio.mp4" type="video/mp4">
+</video>
+        <div class="video-overlay"></div>
+
+        <h2>Biz bilan Bog'lanish</h2>
+
+        <div class="contact-wrapper">
+            <div class="extra-contact-info">
+                <h3>Aloqa Ma'lumotlari</h3>
+                <p><i class="fas fa-phone-alt"></i> <a href="tel:+998901234567">+998 90 123 45 67</a></p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:info@betakror.uz">info@betakror.uz</a></p>
+
+                <div class="social-links">
+                    <a href="https://t.me/betakror_qurilish" target="_blank" title="Telegram"><i class="fab fa-telegram"></i></a>
+                    <a href="https://instagram.com/betakror_qurilish" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com/betakror_qurilish" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+
+            <form id="contactForm">
+                <h3>Xabar Yuborish</h3>
+                <input type="text" placeholder="Ismingiz" required>
+                <input type="tel" placeholder="Telefon raqamingiz" required>
+                <textarea placeholder="Xabaringiz" rows="5" required></textarea>
+                <button type="submit" class="btn">Yuborish</button>
+            </form>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2026 Betakror Qurilish. Barcha huquqlar himoyalangan.</p></footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // SIZNING BOT TOKENINGIZ
+            const botToken = '8753663574:AAHgRRdrGQOVRrftuqpigmL7IL4BnRxtGxM';
+
+            const btn = this.querySelector('.btn');
+            const originalBtnText = btn.innerText;
+
+            btn.innerHTML = 'Kuting... ⏳';
+            btn.disabled = true;
+
+            const ism = this.querySelector('input[type="text"]').value;
+            const telefon = this.querySelector('input[type="tel"]').value;
+            const xabar = this.querySelector('textarea').value;
+
+            try {
+                // Guruhni avtomatik topish
+                const updateUrl = `https://api.telegram.org/bot${botToken}/getUpdates`;
+                const updateRes = await fetch(updateUrl);
+                const updateData = await updateRes.json();
+
+                let groupChatId = null;
+
+                if (updateData.ok && updateData.result.length > 0) {
+                    const results = updateData.result;
+                    for (let i = results.length - 1; i >= 0; i--) {
+                        if (results[i].message &&
+                           (results[i].message.chat.type === 'group' || results[i].message.chat.type === 'supergroup')) {
+                            groupChatId = results[i].message.chat.id;
+                            break;
+                        }
+                    }
+                }
+
+                if (!groupChatId) {
+                    alert("⚠️ Xatolik: Bot guruhingizni topa olmadi! Telegramda guruhga narsa yozing.");
+                    btn.innerHTML = originalBtnText;
+                    btn.disabled = false;
+                    return;
+                }
+
+                // Xabarni yuborish
+                const text = `🏗 <b>Betakror Qurilish - Yangi Mijoz!</b>\n\n👤 <b>Ism:</b> ${ism}\n📞 <b>Telefon:</b> ${telefon}\n💬 <b>Xabar:</b> ${xabar}`;
+                const sendUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
+
+                const sendRes = await fetch(sendUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: groupChatId,
+                        text: text,
+                        parse_mode: 'HTML'
+                    })
+                });
+
+                const sendData = await sendRes.json();
+
+                if (sendData.ok) {
+                    alert("✅ Xabaringiz muvaffaqiyatli yuborildi!");
+                    document.getElementById('contactForm').reset();
+                } else {
+                    alert("❌ Xatolik yuz berdi. Bot guruhda yozish huquqiga egami?");
+                }
+
+            } catch (error) {
+                alert("🌐 Internetga ulanishda xatolik yuz berdi.");
+                console.error(error);
+            } finally {
+                btn.innerHTML = originalBtnText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

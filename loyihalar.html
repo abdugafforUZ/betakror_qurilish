@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loyihalar - Betakror Qurilish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f4f4; padding-top: 100px; }
+
+        /* Menyu */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 10%; background-color: #333; color: white; position: fixed; width: 100%; z-index: 100; top: 0; }
+        .logo h1 { font-size: 24px; } .logo span { color: #f39c12; }
+        .nav-links { list-style: none; display: flex; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .nav-links a:hover { color: #f39c12; }
+
+        /* Admin Panel Formasi */
+        .admin-section { display: none; max-width: 800px; margin: 20px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-top: 5px solid #f39c12; }
+        .admin-section h2 { margin-bottom: 20px; color: #333; }
+        .form-group { margin-bottom: 15px; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; outline: none; transition: 0.3s; }
+        .form-group input:focus { border-color: #f39c12; }
+        .btn-upload { background: #f39c12; color: white; border: none; padding: 15px 30px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; transition: 0.3s; font-size: 16px; }
+        .btn-upload:hover { background: #d68910; }
+        .btn-upload:disabled { background: #ccc; cursor: not-allowed; }
+
+        /* Loyihalar Galereyasi */
+        .projects-container { padding: 40px 10%; text-align: center; }
+        .projects-container h2 { font-size: 32px; margin-bottom: 40px; color: #2c3e50; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+
+        .gallery-item { position: relative; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: 0.3s; }
+        .gallery-item:hover { transform: translateY(-10px); }
+        .gallery-item img { width: 100%; height: 250px; object-fit: cover; transition: 0.5s; }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        .item-info { padding: 20px; text-align: left; }
+        .item-info h3 { color: #333; margin-bottom: 10px; font-size: 20px; }
+        .item-info p { color: #666; font-size: 14px; margin-bottom: 5px; }
+        .item-info i { color: #f39c12; margin-right: 8px; width: 15px; }
+
+        /* Lokatsiya tugmasi */
+        .location-link { display: inline-block; margin-top: 15px; padding: 10px 18px; background-color: #27ae60; color: white; text-decoration: none; border-radius: 8px; font-size: 14px; font-weight: 600; transition: 0.3s; }
+        .location-link:hover { background-color: #219150; box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3); }
+
+        /* Admin Boshqaruv Tugmalari */
+        .admin-controls { position: absolute; top: 15px; right: 15px; display: flex; gap: 10px; z-index: 10; }
+        .admin-controls button { width: 40px; height: 40px; border: none; border-radius: 10px; cursor: pointer; color: white; transition: 0.3s; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .edit-btn { background-color: #3498db; }
+        .edit-btn:hover { background-color: #2980b9; transform: scale(1.1); }
+        .delete-btn { background-color: #e74c3c; }
+        .delete-btn:hover { background-color: #c0392b; transform: scale(1.1); }
+
+        footer { background: #333; color: white; text-align: center; padding: 20px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><h1>Betakror <span>Qurilish</span></h1></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Asosiy</a></li>
+                <li><a href="loyihalar.html" style="color: #f39c12;">Loyihalar</a></li>
+                <li><a href="boglanish.html">Bog'lanish</a></li>
+                <li><a href="#" id="authStatus">Kirish</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="adminPanel" class="admin-section">
+        <h2>Yangi Loyiha Qo'shish</h2>
+        <form id="proyektForm">
+            <div class="form-group">
+                <input type="text" id="pNom" placeholder="Loyiha nomi (Masalan: Zamonaviy Ofis)" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="pManzil" placeholder="Manzil (Masalan: Namangan shahar)" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="pLokatsiya" placeholder="Xarita havolasi (Google/Yandex Maps linki)">
+            </div>
+            <div class="form-group">
+                <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #555;">Loyiha rasmini tanlang:</label>
+                <input type="file" id="pRasm" accept="image/*" required style="border:none; padding: 0;">
+            </div>
+            <button type="submit" id="saqlashBtn" class="btn-upload">Loyihani Yuklash va Bazaga Saqlash</button>
+        </form>
+    </section>
+
+    <section class="projects-container">
+        <h2>Bajarilgan Loyihalarimiz</h2>
+        <div id="loyihalar-konteyner" class="gallery">
+            <p id="loadingText">Loyihalar yuklanmoqda...</p>
+        </div>
+    </section>
+
+    <footer><p>&copy; 2026 Betakror Qurilish. Barcha huquqlar himoyalangan.</p></footer>
+
+    <script>
+        // 1. SOZLAMALAR
+        const IMGBB_KEY = 'b0b78d89fbbdfe9e2d4e5a7084a7d9ea';
+        const PROJECTS_API = 'https://69c6c2ccf272266f3ead15c8.mockapi.io/users';
+
+        // 2. ADMINLIKNI TEKSHIRISH VA YUKLASH
+        window.onload = () => {
+            const user = JSON.parse(localStorage.getItem('sessionUser'));
+            if (user) {
+                document.getElementById('authStatus').innerText = user.username + " (Chiqish)";
+                if (user.role === 'admin') {
+                    document.getElementById('adminPanel').style.display = 'block';
+                }
+            }
+            loyihalarniYuklash();
+        };
+
+        // 3. YANGI LOYIHA QO'SHISH (ImgBB + MockAPI)
+        document.getElementById('proyektForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('saqlashBtn');
+            const fileInput = document.getElementById('pRasm');
+
+            btn.innerText = "Yuklanmoqda... ⏳";
+            btn.disabled = true;
+
+            try {
+                // Rasm yuklash (ImgBB)
+                const formData = new FormData();
+                formData.append("image", fileInput.files[0]);
+
+                const imgRes = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, {
+                    method: "POST",
+                    body: formData
+                });
+                const imgData = await imgRes.json();
+                const finalImageUrl = imgData.data.url;
+
+                // Bazaga saqlash (MockAPI)
+                const res = await fetch(PROJECTS_API, {
+                    method: 'POST',
+                    headers: {'content-type':'application/json'},
+                    body: JSON.stringify({
+                        nom: document.getElementById('pNom').value,
+                        manzil: document.getElementById('pManzil').value,
+                        lokatsiya: document.getElementById('pLokatsiya').value,
+                        rasm: finalImageUrl,
+                        yil: new Date().getFullYear(),
+                        isProject: true
+                    })
+                });
+
+                if (res.ok) {
+                    alert("✅ Yangi loyiha muvaffaqiyatli qo'shildi!");
+                    location.reload();
+                }
+            } catch (err) {
+                alert("❌ Xatolik! Internetni tekshiring.");
+                console.error(err);
+            } finally {
+                btn.innerText = "Loyihani Yuklash va Bazaga Saqlash";
+                btn.disabled = false;
+            }
+        };
+
+        // 4. BAZADAN O'QISH VA CHIQARISH
+        async function loyihalarniYuklash() {
+            try {
+                const res = await fetch(PROJECTS_API);
+                const data = await res.json();
+                const konteyner = document.getElementById('loyihalar-konteyner');
+
+                const user = JSON.parse(localStorage.getItem('sessionUser'));
+                const isAdmin = user && user.role === 'admin';
+
+                const loyihalar = data.filter(item => item.isProject === true);
+
+                if (loyihalar.length === 0) {
+                    konteyner.innerHTML = "<h3>Hozircha loyihalar mavjud emas.</h3>";
+                    return;
+                }
+
+                let html = '';
+                loyihalar.reverse().forEach(l => {
+                    let adminButtons = '';
+                    if (isAdmin) {
+                        adminButtons = `
+                            <div class="admin-controls">
+                                <button class="edit-btn" onclick="tahrirlash('${l.id}')"><i class="fas fa-edit"></i></button>
+                                <button class="delete-btn" onclick="ochirish('${l.id}')"><i class="fas fa-trash"></i></button>
+                            </div>
+                        `;
+                    }
+
+                    html += `
+                        <div class="gallery-item">
+                            ${adminButtons}
+                            <img src="${l.rasm}" alt="${l.nom}">
+                            <div class="item-info">
+                                <h3>${l.nom}</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> ${l.manzil}</p>
+                                <p><i class="fas fa-calendar-alt"></i> ${l.yil}-yil</p>
+                                ${l.lokatsiya ? `
+                                    <a href="${l.lokatsiya}" target="_blank" class="location-link">
+                                        <i class="fas fa-directions"></i> Xaritada ko'rish
+                                    </a>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+                konteyner.innerHTML = html;
+            } catch (e) {
+                document.getElementById('loyihalar-konteyner').innerHTML = "Ma'lumot yuklashda xato.";
+            }
+        }
+
+        // 5. O'CHIRISH
+        async function ochirish(id) {
+            if (confirm("Ushbu loyihani o'chirmoqchimisiz?")) {
+                try {
+                    await fetch(`${PROJECTS_API}/${id}`, { method: 'DELETE' });
+                    alert("Loyiha o'chirildi!");
+                    loyihalarniYuklash();
+                } catch (err) { alert("Xato!"); }
+            }
+        }
+
+        // 6. TAHRIRLASH
+        async function tahrirlash(id) {
+            const yNom = prompt("Yangi nom:");
+            const yManzil = prompt("Yangi manzil:");
+            const yLok = prompt("Yangi lokatsiya linki:");
+
+            if (yNom && yManzil) {
+                try {
+                    await fetch(`${PROJECTS_API}/${id}`, {
+                        method: 'PUT',
+                        headers: {'content-type':'application/json'},
+                        body: JSON.stringify({ nom: yNom, manzil: yManzil, lokatsiya: yLok })
+                    });
+                    alert("Yangilandi!");
+                    loyihalarniYuklash();
+                } catch (err) { alert("Xato!"); }
+            }
+        }
+
+        // Chiqish
+        document.getElementById('authStatus').onclick = (e) => {
+            if (localStorage.getItem('sessionUser')) {
+                e.preventDefault();
+                localStorage.removeItem('sessionUser');
+                location.reload();
+            } else {
+                window.location.href = 'login.html';
+            }
+        };
+    </script>
+</body>
+</html>
