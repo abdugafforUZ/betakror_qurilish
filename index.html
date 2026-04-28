@@ -382,8 +382,12 @@ function loginSuccess(data) {
     };
     localStorage.setItem('sessionUser', JSON.stringify(userObj));
     alert(`Xush kelibsiz, ${userObj.username}!`);
-    location.reload();
+    
+    // location.reload(); <-- Buni o'chiring
+    // Buning o'rniga joriy manzilni qayta yuklashning eng xavfsiz usuli:
+    window.location.href = window.location.href.split('#')[0];
 }
+
 </script>
 
 </body>
