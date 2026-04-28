@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Asosiy - Betakror Qurilish</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <meta name="description" content="Betakror Qurilish - O'zbekistondagi eng sifatli va zamonaviy qurilish xizmatlari. Biz orzuingizdagi uyni quramiz.">
@@ -160,6 +161,39 @@
     color: #555;
     line-height: 1.8; /* Qatorlar orasini ochib, o'qishni osonlashtiradi */
     font-weight: 400;
+}
+        /* Telefonlar uchun moslashuvchanlik (768px dan kichik ekranlar) */
+@media (max-width: 768px) {
+    header {
+        padding: 10px 5%; /* Chekkalarni kichraytiramiz */
+        flex-direction: column; /* Logo va menyuni ostma-ost qo'yamiz */
+    }
+
+    .nav-links {
+        margin-top: 15px;
+        flex-wrap: wrap; /* Elementlar sig'masa keyingi qatorga o'tadi */
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-links li {
+        padding: 5px; /* Bo'shliqlarni kamaytiramiz */
+    }
+
+    .hero h2 {
+        font-size: 28px; /* Sarlavha telefonda juda katta bo'lmasligi kerak */
+    }
+
+    .hero p {
+        font-size: 16px;
+        padding: 0 20px;
+    }
+
+    /* "Kirish" tugmasini doim ko'rinadigan qilish */
+    #openAuthBtn {
+        font-size: 14px;
+        padding: 5px 10px;
+    }
 }
 
     </style>
