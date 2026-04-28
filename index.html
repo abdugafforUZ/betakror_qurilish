@@ -195,7 +195,43 @@
         padding: 5px 10px;
     }
 }
+@media (max-width: 768px) {
+    /* Menyu qismini telefonga moslash */
+    header {
+        padding: 15px 5%;
+        flex-direction: column; 
+        height: auto;
+    }
 
+    .nav-links {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        display: flex !important; /* Doim ko'rinishi uchun */
+    }
+
+    /* Sarlavhalarni telefonga moslab kichraytirish */
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    /* Rasmlarni bir xil balandlikka keltirish */
+    .feature-box img {
+        width: 100%;
+        height: 200px; /* Barcha rasmlar bir xil balandlikda bo'ladi */
+        object-fit: cover;
+    }
+
+    /* Bo'limlar orasidagi masofani kamaytirish */
+    .features {
+        padding: 50px 5%;
+    }
+}
     </style>
 </head>
 <body>
